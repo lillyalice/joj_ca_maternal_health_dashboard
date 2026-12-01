@@ -12,11 +12,14 @@ maternal health notebooks, keeping their titles.
 # importing libraries
 
 import streamlit as st
-from time_series.data import load_ca_births_by_age, load_medi_cal_rates, load_national_births
+from time_series.data import (
+    load_ca_births_by_age, load_medi_cal_rates, load_national_births, load_national_conditions)
 from time_series.charts.generational_shift import render_generational_shift_chart
 from time_series.charts.comorbidities import render_comorbidities_chart
 from time_series.charts.medi_cal_hypertension import render_medi_cal_hypertension_chart
 from time_series.charts.national_maternal_age import render_black_age_mix_chart, render_mean_age_by_race_chart
+from time_series.charts.national_hypertension_diabetes import (
+    render_diabetes_trend_chart, render_conditions_by_age_chart, render_hypertension_by_race_chart)
 
 
 # caches loaded births data for ease of access
@@ -37,6 +40,12 @@ def get_national_births():
     return load_national_births()
 
 
+# caches national (CDC) condition counts for ease of access
+@st.cache_data
+def get_national_conditions():
+    return load_national_conditions()
+
+
 # places a user can compare, in the order shown in the Where row
 PLACES = ["Fresno County", "California", "United States"]
 
@@ -50,6 +59,7 @@ TOPICS = {
     },
     "Hypertension and diabetes": {
         "California": ["Diagnosis rates", "Medi-Cal only", "Medi-Cal vs. private insurance"],
+        "United States": ["Diabetes", "By age group", "Hypertension by race"],
     },
 }
 
@@ -57,7 +67,7 @@ TOPICS = {
 UNAVAILABLE_REASON = {
     "Fresno County": "No Fresno County data for this topic; the source data is statewide only.",
     "California": "No California data for this topic.",
-    "United States": "National (CDC) charts for this topic are coming next.",
+    "United States": "No national (CDC) data for this topic.",
 }
 
 
@@ -97,6 +107,19 @@ def render_chart(topic, place, view):
         if area == 'California':
             st.caption("Statewide figures are the sum of all 58 counties. CDPH suppresses small counts in some "
                        "rural counties, so these totals are slightly low.")
+
+    elif topic == "Hypertension and diabetes" and place == "United States":
+        conditions = get_national_conditions()
+        if view == "By age group":
+            render_conditions_by_age_chart(conditions)
+        elif view == "Hypertension by race":
+            render_hypertension_by_race_chart(conditions)
+        else:
+            render_diabetes_trend_chart(conditions)
+
+        st.caption("Data source: CDC/NCHS natality public-use files (2014-2024), births to adult (18+) mothers "
+                   "in the United States, by mother's race (MRACE6). Births with an unknown or unrecorded status "
+                   "are left out.")
 
     elif topic == "Hypertension and diabetes":
         rates = get_medi_cal_rates()
