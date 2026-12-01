@@ -3,7 +3,8 @@ time_series/data.py
 
 This file loads the datasets used by the Time Series tab. The CSVs in
 data/time_series/ are small trimmed copies of the raw source files, made
-with scripts/build_time_series_data.py.
+with scripts/build_time_series_data.py (California) and
+scripts/build_national_data.py (United States).
 
 """
 
@@ -16,6 +17,16 @@ import os
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CA_DIR = os.path.join(BASE_DIR, 'data', 'time_series', 'california')
+NATIONAL_DIR = os.path.join(BASE_DIR, 'data', 'time_series', 'national')
+
+# CDC/NCHS MRACE6 codes for mother's race, with the labels used in the CDC notebooks
+RACE_LABELS = {
+    '01': 'White', '02': 'Black / African American', '03': 'AIAN',
+    '04': 'Asian', '05': 'NHOPI', '06': 'More than one race',
+}
+
+# adult age groups used in the CDC National Trends Race and Age notebook
+NATIONAL_AGE_GROUPS = ['18-24', '25-29', '30-34', '35-39', '40+']
 
 # adult age brackets in display order, with the labels used in the chart legend
 # (kept the same as the CA DHCS notebook's legend)
@@ -100,3 +111,26 @@ def load_medi_cal_rates():
         lambda b: b / b.sum() * 100)
 
     return wide[['year', 'payer', 'births', 'medi_cal_share', 'hypertension_rate', 'diabetes_rate']]
+
+
+def load_national_births():
+    """ loads monthly US births to adult mothers by race and age group
+
+    This dataset comes from the CDC/NCHS natality files (2014-2024), one row
+    per year, month, race and age group, with the number of births and the
+    sum of mothers' ages (so mean age can be computed for any grouping).
+
+    Parameters
+    ----------
+    None.
+
+    Returns
+    -------
+    Returns births dataframe with a 'date' column (first of the month) and a
+    'race_label' column.
+    """
+
+    births = pd.read_csv(os.path.join(NATIONAL_DIR, 'national_births.csv'), dtype={'race': str})
+    births['date'] = pd.to_datetime(dict(year=births['year'], month=births['month'], day=1))
+    births['race_label'] = births['race'].map(RACE_LABELS)
+    return births

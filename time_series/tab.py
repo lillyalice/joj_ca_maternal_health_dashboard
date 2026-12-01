@@ -12,10 +12,11 @@ maternal health notebooks, keeping their titles.
 # importing libraries
 
 import streamlit as st
-from time_series.data import load_ca_births_by_age, load_medi_cal_rates
+from time_series.data import load_ca_births_by_age, load_medi_cal_rates, load_national_births
 from time_series.charts.generational_shift import render_generational_shift_chart
 from time_series.charts.comorbidities import render_comorbidities_chart
 from time_series.charts.medi_cal_hypertension import render_medi_cal_hypertension_chart
+from time_series.charts.national_maternal_age import render_black_age_mix_chart, render_mean_age_by_race_chart
 
 
 # caches loaded births data for ease of access
@@ -29,6 +30,13 @@ def get_ca_births_by_age():
 def get_medi_cal_rates():
     return load_medi_cal_rates()
 
+
+# caches national (CDC) births for ease of access
+@st.cache_data
+def get_national_births():
+    return load_national_births()
+
+
 # places a user can compare, in the order shown in the Where row
 PLACES = ["Fresno County", "California", "United States"]
 
@@ -36,8 +44,9 @@ PLACES = ["Fresno County", "California", "United States"]
 # A place left out of a topic is shown greyed out in the Where row.
 TOPICS = {
     "Maternal age": {
-        "Fresno County": ["Age mix"],
-        "California": ["Age mix"],
+        "Fresno County": ["Age distribution"],
+        "California": ["Age distribution"],
+        "United States": ["Age distribution", "Mean age by race"],
     },
     "Hypertension and diabetes": {
         "California": ["Diagnosis rates", "Medi-Cal only", "Medi-Cal vs. private insurance"],
@@ -69,7 +78,17 @@ def render_chart(topic, place, view):
     None.
     """
 
-    if topic == "Maternal age":
+    if topic == "Maternal age" and place == "United States":
+        births = get_national_births()
+        if view == "Mean age by race":
+            render_mean_age_by_race_chart(births)
+        else:
+            render_black_age_mix_chart(births)
+
+        st.caption("Data source: CDC/NCHS natality public-use files (2014-2024), births to adult (18+) mothers "
+                   "in the United States, by mother's race (MRACE6).")
+
+    elif topic == "Maternal age":
         area = 'Fresno' if place == "Fresno County" else 'California'
         render_generational_shift_chart(get_ca_births_by_age(), area, place)
 
@@ -154,7 +173,8 @@ def render_time_series_tab():
             if st.session_state[widget_key] is not None:
                 st.session_state[pref_key] = st.session_state[widget_key]
 
-        st.session_state[widget_key] = st.session_state.get(pref_key, views[0])
+        saved = st.session_state.get(pref_key)
+        st.session_state[widget_key] = saved if saved in views else views[0]
         view = view_slot.pills("View:", views, key=widget_key, on_change=remember_view)
 
     render_chart(topic, place, view)
