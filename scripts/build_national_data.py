@@ -92,6 +92,13 @@ def summarize_year(zip_path, year, births, ages, prenatal, conditions):
         if group is None or race not in '123456':
             continue
 
+        # skip births recorded without any of the four condition items (only in 2014 and 2015), which
+        # appear to come from the older birth certificate. Its race categories aren't comparable: in
+        # 2015 it puts about 2,500 births under NHOPI's "Other Pacific Islander" code. Most 2014
+        # births like this have no MRACE6 at all, so skipping them in 2015 treats both years alike
+        if all(line[FIELDS[condition]] == ' ' for condition in CONDITIONS):
+            continue
+
         key = (year, int(line[FIELDS['month']]), '0' + race, group)
         births[key] += 1
         ages[key] += age

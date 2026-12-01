@@ -217,9 +217,9 @@ def render_mean_age_by_race_chart(births):
             "Each line shows the average age at delivery of adult (18+) mothers in the US each month, by the "
             "mother's race as recorded on the birth certificate. NHOPI is Native Hawaiian or Other Pacific "
             "Islander; AIAN is American Indian or Alaska Native.\n\n"
-            "The 2015 bump in the NHOPI line is most likely a recording artifact, not a real change. About 2,500 "
-            "births labeled NHOPI in 2015 have no health condition information recorded, and those mothers are "
-            "older on average. Without them, 2015 is in line with 2014 and 2016.\n\n"
+            "About 65,500 births from 2015 and 11,200 from 2014 are left out because they have no health condition "
+            "items recorded, most likely because they were reported on an older birth certificate. Its race "
+            "categories can't be compared with the rest.\n\n"
             "Hover over the chart to see every group's value for that month. Click a group in the legend to "
             "hide or show it."
         )
