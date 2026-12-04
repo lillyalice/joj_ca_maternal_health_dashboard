@@ -134,3 +134,31 @@ def load_national_births():
     births['date'] = pd.to_datetime(dict(year=births['year'], month=births['month'], day=1))
     births['race_label'] = births['race'].map(RACE_LABELS)
     return births
+
+
+def load_national_conditions():
+    """ loads monthly US counts of maternal conditions among adult mothers
+
+    This dataset comes from the CDC/NCHS natality files (2014-2024). Births
+    with an unknown status are left out, so a rate is always out of
+    births where the condition was recorded.
+
+    Parameters
+    ----------
+    None.
+
+    Returns
+    -------
+    Returns a dataframe with one row per year, month, race, age group and
+    condition, with 'yes' (births with the condition) and 'known' (births
+    where it was recorded) counts, plus 'date' and 'race_label' columns.
+    """
+
+    df = pd.read_csv(os.path.join(NATIONAL_DIR, 'national_conditions.csv'), dtype={'race': str})
+    df = df[df['status'].isin(['Y', 'N'])]
+    df['known'] = df['births']
+    df['yes'] = df['births'].where(df['status'] == 'Y', 0)
+    out = df.groupby(['year', 'month', 'race', 'age_group', 'condition'], as_index=False)[['yes', 'known']].sum()
+    out['date'] = pd.to_datetime(dict(year=out['year'], month=out['month'], day=1))
+    out['race_label'] = out['race'].map(RACE_LABELS)
+    return out
