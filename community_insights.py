@@ -23,7 +23,7 @@ def render_community_insights_tab():
     # Heading and introduction
     st.subheader(
         "Community Workshop Insights",
-        divider="rainbow"
+        divider="violet"
     )
 
     st.write(

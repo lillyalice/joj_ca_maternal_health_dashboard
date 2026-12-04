@@ -1,15 +1,12 @@
 [theme]
+base = "light"
 font = "sans-serif"
 headingFont = "sans-serif"
-secondaryBackgroundColor = "#d7cce1"
-dataframeHeaderBackgroundColor = "#d7cce1"
-showWidgetBorder=true
-borderColor="black"
-baseRadius="full"
-
-
-[theme.sidebar]
-font = "sans-serif"
-headingFont = "sans-serif"
-primaryColor="#2E183F"
-
+primaryColor = "#7A3B69"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5EFF6"
+textColor = "#2B2230"
+dataframeHeaderBackgroundColor = "#EDE3F0"
+showWidgetBorder = true
+borderColor = "#DCCFE2"
+baseRadius = "full"

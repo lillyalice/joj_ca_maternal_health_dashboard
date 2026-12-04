@@ -68,7 +68,10 @@ ca_map = Map(map_name="CA_counties", geo_json=geojson)
 # BEGINNING OF DASHBOARD CREATION
 ##################################
 
-# large heading at the top of the page
+# page styling (tabs, header, stat cards) shared by every tab
+with open(os.path.join(BASE_DIR, "style.css")) as css:
+    st.markdown(f"<style>{css.read()}</style>", unsafe_allow_html=True)
+
 # header: the Jewel of Justice logo on its own line, linking to their website, above the title
 @st.cache_data
 def get_logo_base64():
@@ -76,14 +79,17 @@ def get_logo_base64():
         return base64.b64encode(f.read()).decode()
 
 st.markdown(
+    f'<div class="dash-header">'
     f'<a href="https://jewelofjustice.com/" target="_blank" rel="noopener noreferrer" '
     f'title="Jewel of Justice website">'
-    f'<img src="data:image/png;base64,{get_logo_base64()}" alt="Jewel of Justice" width="150"></a>',
+    f'<img src="data:image/png;base64,{get_logo_base64()}" alt="Jewel of Justice"></a>'
+    f'<h1>Maternal Health Dashboard</h1>'
+    # PLACEHOLDER intro line; wording to be confirmed by the team
+    f'<p>How maternal health in Fresno County compares with California and the United States, '
+    f'with a focus on Black mothers.</p>'
+    f'</div>',
     unsafe_allow_html=True
 )
-st.title('Maternal Health Dashboard')
-
-# NOTE FOR LATER: Create an introduction to the dashboard (?)
 
 # Creating the dashboard tabs
 map_tab, ts_tab, eda_tab = st.tabs([
@@ -193,7 +199,7 @@ with map_tab:
     # Display the map heading
     st.subheader(
         f"{selected_var} by County",
-        divider="rainbow"
+        divider="violet"
     )
 
     # ECharts configuration
@@ -235,17 +241,19 @@ with map_tab:
         }]
     }
 
-    # Render the California map
-    st_echarts(
-        options=options,
-        map=ca_map,
-        height="600px"
-    )
+    # the map on the left, Fresno County and statewide numbers on the right
+    map_col, stats_col = st.columns([3, 2], gap="large")
+
+    with map_col:
+        # Render the California map
+        st_echarts(
+            options=options,
+            map=ca_map,
+            height="600px"
+        )
 
     # Display county and statewide statistics
-    col1, col2 = st.columns(2)
-
-    with col1:
+    with stats_col:
         st.subheader(
             "Fresno County",
             divider="gray"
@@ -284,7 +292,6 @@ with map_tab:
                     border=True
                 )
 
-    with col2:
         st.subheader(
             "Statewide Context",
             divider="gray"
@@ -329,22 +336,24 @@ with map_tab:
         na_position='last'
     )
 
-    st.dataframe(
-        table_df,
-        use_container_width=True,
-        hide_index=True,
-        column_config={
-            selected_var: st.column_config.NumberColumn(
-                format="%.1f"
-            )
-        }
-    )
+    # the full county table, folded away so the map and numbers stay up front
+    with st.expander("County table and download"):
+        st.dataframe(
+            table_df,
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                selected_var: st.column_config.NumberColumn(
+                    format="%.1f"
+                )
+            }
+        )
 
-    st.download_button(
-        "Download this table as CSV",
-        table_df.to_csv(index=False),
-        file_name=(
-            f"{selected_var.replace(' ', '_').replace('/', '_')}.csv"
-        ),
-        mime="text/csv"
-    )
+        st.download_button(
+            "Download this table as CSV",
+            table_df.to_csv(index=False),
+            file_name=(
+                f"{selected_var.replace(' ', '_').replace('/', '_')}.csv"
+            ),
+            mime="text/csv"
+        )
