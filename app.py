@@ -14,6 +14,7 @@ import streamlit as st
 import pandas as pd
 import requests
 import os
+import base64
 from streamlit_echarts import st_echarts, Map, JsCode
 from data_loader import load_snapshot_data, load_crime_data, get_variable_config
 from time_series import render_time_series_tab
@@ -68,7 +69,19 @@ ca_map = Map(map_name="CA_counties", geo_json=geojson)
 ##################################
 
 # large heading at the top of the page
-st.title('Maternal Health Disparities in California')
+# header: the Jewel of Justice logo on its own line, linking to their website, above the title
+@st.cache_data
+def get_logo_base64():
+    with open(os.path.join(BASE_DIR, "jojLogo.png"), "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
+st.markdown(
+    f'<a href="https://jewelofjustice.com/" target="_blank" rel="noopener noreferrer" '
+    f'title="Jewel of Justice website">'
+    f'<img src="data:image/png;base64,{get_logo_base64()}" alt="Jewel of Justice" width="150"></a>',
+    unsafe_allow_html=True
+)
+st.title('Maternal Health Dashboard')
 
 # NOTE FOR LATER: Create an introduction to the dashboard (?)
 
