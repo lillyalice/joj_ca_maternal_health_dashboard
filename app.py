@@ -70,18 +70,11 @@ ca_map = Map(map_name="CA_counties", geo_json=geojson)
 # large heading at the top of the page
 st.title('Maternal Health Disparities in California')
 
-# subtitle; NOTE FOR LATER: Create an introduction to the dashboard (?)
-st.sidebar.image(os.path.join(BASE_DIR, "jojLogo.png"), width="content")
-
-st.sidebar.header("Map Controls", divider="gray")
-# stores what label is selected by user to 'selected_var'
-selected_var = st.sidebar.selectbox("Select a Variable:", [" "] + list(variables.keys()))
-
-# creating the dashboard tabs; each tab's content lives in its own block below
+# NOTE FOR LATER: Create an introduction to the dashboard (?)
 
 # Creating the dashboard tabs
 map_tab, ts_tab, eda_tab = st.tabs([
-    "County Map",
+    "Map",
     "Time Series",
     "Community Insights"
 ])
@@ -96,245 +89,249 @@ with eda_tab:
     render_community_insights_tab()
 
 
-# COUNTY MAP TAB
+# MAP TAB
 with map_tab:
 
-    # Show a message if the user hasn't selected a variable
-    if selected_var == " ":
-        st.info(
-            "Select A Variable From The Sidebar To View It",
-            icon="⚠️"
+    # variable picker; buttons like the Time Series tab, so the page has no sidebar.
+    # Clicking the selected button again would leave nothing selected, so the last
+    # variable is saved and handed back to the widget on every run
+    def remember_variable():
+        if st.session_state["map_var"] is not None:
+            st.session_state["map_var_pref"] = st.session_state["map_var"]
+
+    st.session_state["map_var"] = st.session_state.get("map_var_pref", list(variables)[0])
+    selected_var = st.pills(
+        "Choose a variable:", list(variables), key="map_var", on_change=remember_variable
+    )
+
+    # Get the configuration for the selected variable
+    var = variables[selected_var]
+
+    # Determine whether the variable has a time dimension
+    selected_year = None
+
+    if var['has_time_dimension']:
+        selected_year = st.slider(
+            "Select year:", 2016, 2024
+        )
+
+    # Prepare the data for the selected variable
+    if var['has_time_dimension']:
+
+        year_data = crime_df[
+            crime_df['year'] == selected_year
+        ][['FIPS', var['column'], 'COUNTY_NAME_SHORT']].copy()
+
+        year_data['value'] = (
+            year_data[var['column']] * var['scale_factor']
+        )
+
+        display_df = snapshot_df[
+            ['FIPS', 'COUNTY_NAME_SHORT']
+        ].merge(
+            year_data[['FIPS', 'value']],
+            on='FIPS',
+            how='left'
         )
 
     else:
-        # Get the configuration for the selected variable
-        var = variables[selected_var]
+        display_df = snapshot_df.copy()
 
-        # Determine whether the variable has a time dimension
-        selected_year = None
-
-        if var['has_time_dimension']:
-            selected_year = st.sidebar.slider(
-                "Select year:", 2016, 2024
-            )
-
-        # Prepare the data for the selected variable
-        if var['has_time_dimension']:
-
-            year_data = crime_df[
-                crime_df['year'] == selected_year
-            ][['FIPS', var['column'], 'COUNTY_NAME_SHORT']].copy()
-
-            year_data['value'] = (
-                year_data[var['column']] * var['scale_factor']
-            )
-
-            display_df = snapshot_df[
-                ['FIPS', 'COUNTY_NAME_SHORT']
-            ].merge(
-                year_data[['FIPS', 'value']],
-                on='FIPS',
-                how='left'
-            )
-
-        else:
-            display_df = snapshot_df.copy()
-
-            display_df['value'] = (
-                display_df[var['column']] * var['scale_factor']
-            )
-
-        # Convert county values into ECharts map data
-        map_data = [
-            {
-                "name": row['COUNTY_NAME_SHORT'],
-                "value": (
-                    row['value']
-                    if pd.notnull(row['value'])
-                    else None
-                )
-            }
-            for _, row in display_df.iterrows()
-        ]
-
-        # Format values for map tooltips
-        if var['value_type'] == 'percent':
-            value_fmt = "params.value.toFixed(1) + '%'"
-
-        elif var['value_type'] == 'count':
-            value_fmt = (
-                "Math.round(params.value) + '"
-                + var['suffix']
-                + "'"
-            )
-
-        else:
-            value_fmt = "params.value.toFixed(2)"
-
-        tooltip_formatter = JsCode(
-            "function (params) {"
-            + "if (params.value == null) { "
-            + "return params.name + ': Data Unavailable'; "
-            + "}"
-            + f"return params.name + ': ' + {value_fmt};"
-            + "}"
-        ).js_code
-
-        # Display the map heading
-        st.subheader(
-            f"{selected_var} by County",
-            divider="rainbow"
+        display_df['value'] = (
+            display_df[var['column']] * var['scale_factor']
         )
 
-        # ECharts configuration
-        options = {
-            "tooltip": {
-                "trigger": "item",
-                "formatter": tooltip_formatter
-            },
-            "toolbox": {
-                "show": True,
-                "left": "left",
-                "top": "top",
-                "feature": {
-                    "dataView": {"readOnly": False},
-                    "restore": {},
-                    "saveAsImage": {}
-                }
-            },
-            "visualMap": {
-                "min": var['vis_min'],
-                "max": var['vis_max'],
-                "left": "left",
-                "top": "bottom",
-                "text": ["High", "Low"],
-                "calculable": True,
-                "inRange": {
-                    "color": var['color_range']
-                }
-            },
-            "series": [{
-                "name": selected_var,
-                "type": "map",
-                "map": "CA_counties",
-                "roam": True,
-                "emphasis": {
-                    "label": {"show": True}
-                },
-                "data": map_data
-            }]
+    # Convert county values into ECharts map data
+    map_data = [
+        {
+            "name": row['COUNTY_NAME_SHORT'],
+            "value": (
+                row['value']
+                if pd.notnull(row['value'])
+                else None
+            )
         }
+        for _, row in display_df.iterrows()
+    ]
 
-        # Render the California map
-        st_echarts(
-            options=options,
-            map=ca_map,
-            height="600px"
+    # Format values for map tooltips
+    if var['value_type'] == 'percent':
+        value_fmt = "params.value.toFixed(1) + '%'"
+
+    elif var['value_type'] == 'count':
+        value_fmt = (
+            "Math.round(params.value) + '"
+            + var['suffix']
+            + "'"
         )
 
-        # Display county and statewide statistics
-        col1, col2 = st.columns(2)
+    else:
+        value_fmt = "params.value.toFixed(2)"
 
-        with col1:
-            st.subheader(
-                "Fresno County",
-                divider="gray"
-            )
+    tooltip_formatter = JsCode(
+        "function (params) {"
+        + "if (params.value == null) { "
+        + "return params.name + ': Data Unavailable'; "
+        + "}"
+        + f"return params.name + ': ' + {value_fmt};"
+        + "}"
+    ).js_code
 
-            fresno_rows = display_df[
-                display_df['COUNTY_NAME_SHORT'] == 'Fresno'
-            ]
+    # Display the map heading
+    st.subheader(
+        f"{selected_var} by County",
+        divider="rainbow"
+    )
 
-            valid_ranked = display_df[
-                display_df['value'].notnull()
-            ].sort_values(
-                'value',
-                ascending=False
-            ).reset_index(drop=True)
+    # ECharts configuration
+    options = {
+        "tooltip": {
+            "trigger": "item",
+            "formatter": tooltip_formatter
+        },
+        "toolbox": {
+            "show": True,
+            "left": "left",
+            "top": "top",
+            "feature": {
+                "dataView": {"readOnly": False},
+                "restore": {},
+                "saveAsImage": {}
+            }
+        },
+        "visualMap": {
+            "min": var['vis_min'],
+            "max": var['vis_max'],
+            "left": "left",
+            "top": "bottom",
+            "text": ["High", "Low"],
+            "calculable": True,
+            "inRange": {
+                "color": var['color_range']
+            }
+        },
+        "series": [{
+            "name": selected_var,
+            "type": "map",
+            "map": "CA_counties",
+            "roam": True,
+            "emphasis": {
+                "label": {"show": True}
+            },
+            "data": map_data
+        }]
+    }
 
-            if not fresno_rows.empty:
-                fresno_row = fresno_rows.iloc[0]
+    # Render the California map
+    st_echarts(
+        options=options,
+        map=ca_map,
+        height="600px"
+    )
 
-                if pd.notnull(fresno_row['value']):
-                    st.metric(
-                        selected_var,
-                        f"{fresno_row['value']:.2f}{var['suffix']}",
-                        border=True
-                    )
+    # Display county and statewide statistics
+    col1, col2 = st.columns(2)
 
-                    fresno_rank = (
-                        valid_ranked[
-                            valid_ranked['COUNTY_NAME_SHORT'] == 'Fresno'
-                        ].index[0] + 1
-                    )
+    with col1:
+        st.subheader(
+            "Fresno County",
+            divider="gray"
+        )
 
-                    st.metric(
-                        "Statewide Rank",
-                        f"#{fresno_rank} of {len(valid_ranked)}",
-                        border=True
-                    )
-
-        with col2:
-            st.subheader(
-                "Statewide Context",
-                divider="gray"
-            )
-
-            valid = display_df[
-                display_df['value'].notnull()
-            ]
-
-            if len(valid) > 0:
-                st.metric(
-                    "Statewide Average",
-                    f"{valid['value'].mean():.1f}{var['suffix']}",
-                    border=True
-                )
-
-                st.metric(
-                    "Highest",
-                    f"{valid['value'].max():.1f}{var['suffix']}",
-                    border=True
-                )
-
-                st.metric(
-                    "Lowest",
-                    f"{valid['value'].min():.1f}{var['suffix']}",
-                    border=True
-                )
-
-        # Create the downloadable county table
-        table_df = display_df[
-            ['COUNTY_NAME_SHORT', 'value']
-        ].copy()
-
-        table_df.columns = [
-            'County',
-            selected_var
+        fresno_rows = display_df[
+            display_df['COUNTY_NAME_SHORT'] == 'Fresno'
         ]
 
-        table_df = table_df.sort_values(
-            selected_var,
-            ascending=False,
-            na_position='last'
-        )
+        valid_ranked = display_df[
+            display_df['value'].notnull()
+        ].sort_values(
+            'value',
+            ascending=False
+        ).reset_index(drop=True)
 
-        st.dataframe(
-            table_df,
-            use_container_width=True,
-            hide_index=True,
-            column_config={
-                selected_var: st.column_config.NumberColumn(
-                    format="%.1f"
+        if not fresno_rows.empty:
+            fresno_row = fresno_rows.iloc[0]
+
+            if pd.notnull(fresno_row['value']):
+                st.metric(
+                    selected_var,
+                    f"{fresno_row['value']:.2f}{var['suffix']}",
+                    border=True
                 )
-            }
+
+                fresno_rank = (
+                    valid_ranked[
+                        valid_ranked['COUNTY_NAME_SHORT'] == 'Fresno'
+                    ].index[0] + 1
+                )
+
+                st.metric(
+                    "Statewide Rank",
+                    f"#{fresno_rank} of {len(valid_ranked)}",
+                    border=True
+                )
+
+    with col2:
+        st.subheader(
+            "Statewide Context",
+            divider="gray"
         )
 
-        st.download_button(
-            "Download this table as CSV",
-            table_df.to_csv(index=False),
-            file_name=(
-                f"{selected_var.replace(' ', '_').replace('/', '_')}.csv"
-            ),
-            mime="text/csv"
-        )
+        valid = display_df[
+            display_df['value'].notnull()
+        ]
+
+        if len(valid) > 0:
+            st.metric(
+                "Statewide Average",
+                f"{valid['value'].mean():.1f}{var['suffix']}",
+                border=True
+            )
+
+            st.metric(
+                "Highest",
+                f"{valid['value'].max():.1f}{var['suffix']}",
+                border=True
+            )
+
+            st.metric(
+                "Lowest",
+                f"{valid['value'].min():.1f}{var['suffix']}",
+                border=True
+            )
+
+    # Create the downloadable county table
+    table_df = display_df[
+        ['COUNTY_NAME_SHORT', 'value']
+    ].copy()
+
+    table_df.columns = [
+        'County',
+        selected_var
+    ]
+
+    table_df = table_df.sort_values(
+        selected_var,
+        ascending=False,
+        na_position='last'
+    )
+
+    st.dataframe(
+        table_df,
+        use_container_width=True,
+        hide_index=True,
+        column_config={
+            selected_var: st.column_config.NumberColumn(
+                format="%.1f"
+            )
+        }
+    )
+
+    st.download_button(
+        "Download this table as CSV",
+        table_df.to_csv(index=False),
+        file_name=(
+            f"{selected_var.replace(' ', '_').replace('/', '_')}.csv"
+        ),
+        mime="text/csv"
+    )
