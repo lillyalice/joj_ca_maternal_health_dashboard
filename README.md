@@ -155,6 +155,7 @@ joj_ca_maternal_health_dashboard/
 │   ├── tab.py                      # Variable buttons, county map, Fresno and statewide numbers, county table
 │   └── data.py                     # Data loading, FIPS formatting, and variable configuration dictionary
 ├── time_series/                    # Time Series tab (tab.py, data.py, charts/)
+├── community_insights/             # Community Insights tab (tab.py, data.py loads the private survey files)
 ├── data/
 │   ├── map/
 │   │   ├── dashboard_master.csv            # County-level master dataset (preterm, poverty, diabetes, CVD, LBW)
