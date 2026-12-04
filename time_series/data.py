@@ -162,3 +162,26 @@ def load_national_conditions():
     out['date'] = pd.to_datetime(dict(year=out['year'], month=out['month'], day=1))
     out['race_label'] = out['race'].map(RACE_LABELS)
     return out
+
+
+def load_national_prenatal():
+    """ loads monthly US births to adult mothers by when prenatal care began
+
+    This dataset comes from the CDC/NCHS natality files (2014-2024). The
+    'trimester' column is PRECARE5: 1-3 = the trimester care began, 4 = no
+    prenatal care. Births with an unknown start (5) are left out.
+
+    Parameters
+    ----------
+    None.
+
+    Returns
+    -------
+    Returns prenatal dataframe with 'date' and 'race_label' columns.
+    """
+
+    df = pd.read_csv(os.path.join(NATIONAL_DIR, 'national_prenatal.csv'), dtype={'race': str, 'trimester': str})
+    df = df[df['trimester'].isin(['1', '2', '3', '4'])].copy()
+    df['date'] = pd.to_datetime(dict(year=df['year'], month=df['month'], day=1))
+    df['race_label'] = df['race'].map(RACE_LABELS)
+    return df

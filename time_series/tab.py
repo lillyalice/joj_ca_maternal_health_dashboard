@@ -13,13 +13,15 @@ maternal health notebooks, keeping their titles.
 
 import streamlit as st
 from time_series.data import (
-    load_ca_births_by_age, load_medi_cal_rates, load_national_births, load_national_conditions)
+    load_ca_births_by_age, load_medi_cal_rates, load_national_births, load_national_conditions,
+    load_national_prenatal)
 from time_series.charts.generational_shift import render_generational_shift_chart
 from time_series.charts.comorbidities import render_comorbidities_chart
 from time_series.charts.medi_cal_hypertension import render_medi_cal_hypertension_chart
 from time_series.charts.national_maternal_age import render_black_age_mix_chart, render_mean_age_by_race_chart
 from time_series.charts.national_hypertension_diabetes import (
     render_diabetes_trend_chart, render_conditions_by_age_chart, render_hypertension_by_race_chart)
+from time_series.charts.national_prenatal_care import render_care_timing_chart, render_first_trimester_by_race_chart
 
 
 # caches loaded births data for ease of access
@@ -46,6 +48,12 @@ def get_national_conditions():
     return load_national_conditions()
 
 
+# caches national (CDC) prenatal care counts for ease of access
+@st.cache_data
+def get_national_prenatal():
+    return load_national_prenatal()
+
+
 # places a user can compare, in the order shown in the Where row
 PLACES = ["Fresno County", "California", "United States"]
 
@@ -61,6 +69,9 @@ TOPICS = {
         "California": ["Diagnosis rates", "Medi-Cal only", "Medi-Cal vs. private insurance"],
         "United States": ["Diabetes", "By age group", "Hypertension by race"],
     },
+    "Prenatal care": {
+        "United States": ["Timing", "1st trimester by race"],
+    },
 }
 
 # why a place is greyed out, shown when hovering over it
@@ -68,6 +79,12 @@ UNAVAILABLE_REASON = {
     "Fresno County": "No Fresno County data for this topic; the source data is statewide only.",
     "California": "No California data for this topic.",
     "United States": "No national (CDC) data for this topic.",
+}
+
+# reasons that differ for one topic, by (topic, place)
+TOPIC_UNAVAILABLE_REASON = {
+    ("Prenatal care", "Fresno County"): "Prenatal care charts use national (CDC) data only so far.",
+    ("Prenatal care", "California"): "Prenatal care charts use national (CDC) data only so far.",
 }
 
 
@@ -88,7 +105,17 @@ def render_chart(topic, place, view):
     None.
     """
 
-    if topic == "Maternal age" and place == "United States":
+    if topic == "Prenatal care":
+        prenatal = get_national_prenatal()
+        if view == "1st trimester by race":
+            render_first_trimester_by_race_chart(prenatal)
+        else:
+            render_care_timing_chart(prenatal)
+
+        st.caption("Data source: CDC/NCHS natality public-use files (2014-2024), births to adult (18+) mothers "
+                   "in the United States, by mother's race (MRACE6) and when prenatal care began (PRECARE5).")
+
+    elif topic == "Maternal age" and place == "United States":
         births = get_national_births()
         if view == "Mean age by race":
             render_mean_age_by_race_chart(births)
@@ -175,7 +202,8 @@ def render_time_series_tab():
         for p in PLACES:
             available = p in places_with_data
             if st.button(p, key=f"ts_where_{p}", type="primary" if p == place else "secondary",
-                         disabled=not available, help=None if available else UNAVAILABLE_REASON[p]):
+                         disabled=not available, help=None if available else
+                         TOPIC_UNAVAILABLE_REASON.get((topic, p), UNAVAILABLE_REASON[p])):
                 st.session_state["ts_where"] = p
                 st.rerun()
 
