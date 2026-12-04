@@ -1,5 +1,7 @@
 /* page width: easier to read than full screen width on large monitors */
-.block-container { max-width: 1200px; padding-top: 2rem; }
+.block-container { max-width: 1200px; padding-top: 4.5rem; }
+/* let the logo show through Streamlit's top bar instead of being covered by it */
+header[data-testid="stHeader"] { background: transparent; }
 
 /* header */
 .dash-header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.25rem; margin-bottom: 0.5rem; }
