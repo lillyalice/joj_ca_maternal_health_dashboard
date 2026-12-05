@@ -10,7 +10,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-from survey_eda import load_surveys, feedback_completion
+from community_insights.data import load_surveys, feedback_completion
 
 
 @st.cache_data(show_spinner="Loading local survey data...")
@@ -23,7 +23,7 @@ def render_community_insights_tab():
     # Heading and introduction
     st.subheader(
         "Community Workshop Insights",
-        divider="rainbow"
+        divider="violet"
     )
 
     st.write(
@@ -54,7 +54,7 @@ def render_community_insights_tab():
         key="community_period"
     )
 
-    # Filter using the actual column name from survey_eda.py
+    # Filter using the actual column name from community_insights/data.py
     if period == "Both years":
         df = all_df
     else:

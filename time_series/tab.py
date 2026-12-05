@@ -178,7 +178,7 @@ def render_time_series_tab():
     """
 
     # creates a subheader for the tab
-    st.subheader("Maternal Health Trends Over Time", divider="rainbow")
+    st.subheader("Maternal Health Trends Over Time", divider="violet")
 
     # topic picker; pills are click-only. Clicking the selected pill again would leave nothing
     # selected, so the last topic is saved and handed back to the widget on every run. This keeps

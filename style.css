@@ -1,0 +1,24 @@
+/* page width: easier to read than full screen width on large monitors */
+.block-container { max-width: 1200px; padding-top: 4.5rem; }
+/* let the logo show through Streamlit's top bar instead of being covered by it */
+header[data-testid="stHeader"] { background: transparent; }
+
+/* header */
+.dash-header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.25rem; margin-bottom: 0.5rem; }
+.dash-header img { width: 120px; }
+.dash-header h1 { font-size: 2.4rem; font-weight: 700; color: #2E183F; margin: 0; padding: 0; }
+.dash-header p { color: #6B5B73; font-size: 1.05rem; max-width: 640px; margin: 0; }
+
+/* main tabs: bigger, centered, with a thicker underline on the open tab */
+div[data-testid="stTabs"] > div > div[role="tablist"] { justify-content: center; gap: 2.5rem; }
+div[data-testid="stTabs"] button[role="tab"] p { font-size: 1.15rem; font-weight: 600; }
+div[data-testid="stTabs"] button[role="tab"] { padding: 0.6rem 0.25rem; }
+div[data-testid="stTabs"] div[data-baseweb="tab-highlight"] { height: 4px; border-radius: 2px; }
+
+/* stat cards */
+div[data-testid="stMetric"] { background: #FAF6FB; border-radius: 14px; padding: 0.75rem 1rem; }
+div[data-testid="stMetricLabel"] p { color: #6B5B73; font-size: 0.9rem; }
+div[data-testid="stMetricValue"] { color: #2E183F; font-size: 1.8rem; }
+
+/* section headings */
+h3 { color: #2E183F; }

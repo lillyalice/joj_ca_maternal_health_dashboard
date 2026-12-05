@@ -151,11 +151,18 @@ joj_ca_maternal_health_dashboard/
 ├── .streamlit/
 │   └── config.toml                 # Custom UI theme (primaryColor: #2E183F, background: #d7cce1)
 ├── app.py                          # Main Streamlit dashboard application & ECharts rendering
-├── data_loader.py                  # Data loading, FIPS formatting, and variable configuration dictionary
-├── dashboard_master.csv            # County-level master dataset (preterm, poverty, diabetes, CVD, LBW)
-├── ca_violent_crime_final.csv      # Longitudinal county violent crime rates with regional shrinkage (2016-2024)
-├── preterm_severity_county_final.csv # Granular preterm birth rates by severity (extremely, very, moderate/late)
-├── ca_fips_spine.csv               # Master California FIPS crosswalk & county name reference
+├── map_tab/                        # Map tab
+│   ├── tab.py                      # Variable buttons, county map, Fresno and statewide numbers, county table
+│   └── data.py                     # Data loading, FIPS formatting, and variable configuration dictionary
+├── time_series/                    # Time Series tab (tab.py, data.py, charts/)
+├── community_insights/             # Community Insights tab (tab.py, data.py loads the private survey files)
+├── data/
+│   ├── map/
+│   │   ├── dashboard_master.csv            # County-level master dataset (preterm, poverty, diabetes, CVD, LBW)
+│   │   ├── ca_violent_crime_final.csv      # Longitudinal county violent crime rates with regional shrinkage (2016-2024)
+│   │   ├── preterm_severity_county_final.csv # Granular preterm birth rates by severity (extremely, very, moderate/late)
+│   │   └── ca_fips_spine.csv               # Master California FIPS crosswalk & county name reference
+│   └── time_series/                # California and national CSVs for the Time Series tab
 ├── jojLogo.png                     # Community partner logo (Jewel of Justice)
 ├── requirements.txt                # Python package dependencies
 └── README.md                       # Comprehensive research & project documentation
