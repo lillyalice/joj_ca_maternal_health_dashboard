@@ -69,3 +69,5 @@ with ts_tab:
 # COMMUNITY INSIGHTS TAB
 with eda_tab:
     render_community_insights_tab()
+
+# Community Insights aggregate data integration
