@@ -1,0 +1,677 @@
+{
+  "schema_version": 2,
+  "release_status": "approved",
+  "survey_counts": [
+    {
+      "Year": "Year 1",
+      "Survey records": 93
+    },
+    {
+      "Year": "Year 2",
+      "Survey records": 55
+    }
+  ],
+  "periods": {
+    "Both years": {
+      "survey_records": 148,
+      "feedback_completion": [
+        {
+          "Year": "Year 1",
+          "Question": "Like",
+          "Answered": 91,
+          "Total": 93,
+          "Completion (%)": 97.8
+        },
+        {
+          "Year": "Year 1",
+          "Question": "Wish",
+          "Answered": 79,
+          "Total": 93,
+          "Completion (%)": 84.9
+        },
+        {
+          "Year": "Year 1",
+          "Question": "What_If",
+          "Answered": 61,
+          "Total": 93,
+          "Completion (%)": 65.6
+        },
+        {
+          "Year": "Year 1",
+          "Question": "Share",
+          "Answered": 47,
+          "Total": 93,
+          "Completion (%)": 50.5
+        },
+        {
+          "Year": "Year 2",
+          "Question": "Like",
+          "Answered": 53,
+          "Total": 55,
+          "Completion (%)": 96.4
+        },
+        {
+          "Year": "Year 2",
+          "Question": "Wish",
+          "Answered": 43,
+          "Total": 55,
+          "Completion (%)": 78.2
+        },
+        {
+          "Year": "Year 2",
+          "Question": "What_If",
+          "Answered": 35,
+          "Total": 55,
+          "Completion (%)": 63.6
+        },
+        {
+          "Year": "Year 2",
+          "Question": "Share",
+          "Answered": 43,
+          "Total": 55,
+          "Completion (%)": 78.2
+        }
+      ],
+      "characteristics": {
+        "Gender": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "Female",
+              "Survey records": 105
+            },
+            {
+              "Category": "Male",
+              "Survey records": 27
+            },
+            {
+              "Category": "No Response",
+              "Survey records": 13
+            },
+            {
+              "Category": "Non-binary",
+              "Survey records": 3
+            }
+          ]
+        },
+        "Age": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "26-35",
+              "Survey records": 49
+            },
+            {
+              "Category": "36-45",
+              "Survey records": 35
+            },
+            {
+              "Category": "56 and older",
+              "Survey records": 31
+            },
+            {
+              "Category": "18-25",
+              "Survey records": 10
+            },
+            {
+              "Category": "46-55",
+              "Survey records": 10
+            },
+            {
+              "Category": "Not provided",
+              "Survey records": 7
+            },
+            {
+              "Category": "No Response",
+              "Survey records": 6
+            }
+          ]
+        },
+        "Maternal stage or support role": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "No Response",
+              "Survey records": 46
+            },
+            {
+              "Category": "Family Support",
+              "Survey records": 28
+            },
+            {
+              "Category": "Postpartum",
+              "Survey records": 19
+            },
+            {
+              "Category": "Community Agency",
+              "Survey records": 17
+            },
+            {
+              "Category": "Prenatal",
+              "Survey records": 8
+            },
+            {
+              "Category": "Family Support, Community Agency",
+              "Survey records": 5
+            },
+            {
+              "Category": "Postpartum, Community Agency",
+              "Survey records": 4
+            },
+            {
+              "Category": "Family Support, Healthcare Physician or Provider",
+              "Survey records": 2
+            },
+            {
+              "Category": "Postpartum, Community Agency, Birth Worker, Black Maternal Health Advocate/Activist",
+              "Survey records": 2
+            },
+            {
+              "Category": "Black Maternal Health Advocate/Activist",
+              "Survey records": 2
+            },
+            {
+              "Category": "Postpartum, Birth Worker",
+              "Survey records": 2
+            },
+            {
+              "Category": "Postpartum, Family Support, Community Agency",
+              "Survey records": 1
+            },
+            {
+              "Category": "Preconception",
+              "Survey records": 1
+            },
+            {
+              "Category": "Prenatal, Family Support, Community Agency",
+              "Survey records": 1
+            },
+            {
+              "Category": "Postpartum, Family Support",
+              "Survey records": 1
+            },
+            {
+              "Category": "Community Agency, Birth Worker, Black Maternal Health Advocate/Activist, Healthcare Physician or Provider",
+              "Survey records": 1
+            },
+            {
+              "Category": "Postpartum, Community Agency, Black Maternal Health Advocate/Activist",
+              "Survey records": 1
+            },
+            {
+              "Category": "Postpartum, Community Agency, Healthcare Physician or Provider",
+              "Survey records": 1
+            },
+            {
+              "Category": "Community Agency, Black Maternal Health Advocate/Activist",
+              "Survey records": 1
+            },
+            {
+              "Category": "Healthcare Physician or Provider",
+              "Survey records": 1
+            },
+            {
+              "Category": "Preconception, Community Agency, Birth Worker, Black Maternal Health Advocate/Activist",
+              "Survey records": 1
+            },
+            {
+              "Category": "Postpartum, Family Support, Birth Worker",
+              "Survey records": 1
+            },
+            {
+              "Category": "Birth Worker, No Response",
+              "Survey records": 1
+            },
+            {
+              "Category": "Preconception, Postpartum",
+              "Survey records": 1
+            }
+          ]
+        },
+        "Workshop session topic": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "Launch Event",
+              "Survey records": 25
+            },
+            {
+              "Category": "Earth Day Celebration",
+              "Survey records": 24
+            },
+            {
+              "Category": "Black History Month Celebration",
+              "Survey records": 19
+            },
+            {
+              "Category": "Breath Work",
+              "Survey records": 13
+            },
+            {
+              "Category": "Black Maternal Health Freedom/Juneteeth Celebration",
+              "Survey records": 12
+            },
+            {
+              "Category": "Creative Grief Expressions",
+              "Survey records": 10
+            },
+            {
+              "Category": "Perinatal Mental Health",
+              "Survey records": 7
+            },
+            {
+              "Category": "Trauma Informed Self-Care",
+              "Survey records": 6
+            },
+            {
+              "Category": "Rappin' with Black Therapists and Physicians",
+              "Survey records": 6
+            },
+            {
+              "Category": "Peer Support Specialist: An Introduction (Hybrid)",
+              "Survey records": 5
+            },
+            {
+              "Category": "Black Maternal Health Freedom/Juneteenth Celebration",
+              "Survey records": 5
+            },
+            {
+              "Category": "Navigating Unsafe (Maternal) Care: Reclaiming Your Voice and Nervous System",
+              "Survey records": 5
+            },
+            {
+              "Category": "Thriving in Pregnancy: A Whole Health Guide for Moms and Moms to Be",
+              "Survey records": 5
+            },
+            {
+              "Category": "EQ & Stress Awareness",
+              "Survey records": 4
+            },
+            {
+              "Category": "Come to Your Senses",
+              "Survey records": 2
+            }
+          ]
+        }
+      }
+    },
+    "Year 1": {
+      "survey_records": 93,
+      "feedback_completion": [
+        {
+          "Year": "Year 1",
+          "Question": "Like",
+          "Answered": 91,
+          "Total": 93,
+          "Completion (%)": 97.8
+        },
+        {
+          "Year": "Year 1",
+          "Question": "Wish",
+          "Answered": 79,
+          "Total": 93,
+          "Completion (%)": 84.9
+        },
+        {
+          "Year": "Year 1",
+          "Question": "What_If",
+          "Answered": 61,
+          "Total": 93,
+          "Completion (%)": 65.6
+        },
+        {
+          "Year": "Year 1",
+          "Question": "Share",
+          "Answered": 47,
+          "Total": 93,
+          "Completion (%)": 50.5
+        }
+      ],
+      "characteristics": {
+        "Gender": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "Female",
+              "Survey records": 66
+            },
+            {
+              "Category": "Male",
+              "Survey records": 16
+            },
+            {
+              "Category": "No Response",
+              "Survey records": 11
+            }
+          ]
+        },
+        "Age": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "26-35",
+              "Survey records": 32
+            },
+            {
+              "Category": "36-45",
+              "Survey records": 21
+            },
+            {
+              "Category": "56 and older",
+              "Survey records": 20
+            },
+            {
+              "Category": "18-25",
+              "Survey records": 8
+            },
+            {
+              "Category": "Not provided",
+              "Survey records": 7
+            },
+            {
+              "Category": "46-55",
+              "Survey records": 3
+            },
+            {
+              "Category": "No Response",
+              "Survey records": 2
+            }
+          ]
+        },
+        "Maternal stage or support role": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "Family Support",
+              "Survey records": 25
+            },
+            {
+              "Category": "No Response",
+              "Survey records": 23
+            },
+            {
+              "Category": "Community Agency",
+              "Survey records": 14
+            },
+            {
+              "Category": "Postpartum",
+              "Survey records": 12
+            },
+            {
+              "Category": "Prenatal",
+              "Survey records": 7
+            },
+            {
+              "Category": "Family Support, Community Agency",
+              "Survey records": 5
+            },
+            {
+              "Category": "Postpartum, Community Agency",
+              "Survey records": 2
+            },
+            {
+              "Category": "Preconception, Postpartum",
+              "Survey records": 1
+            },
+            {
+              "Category": "Postpartum, Family Support",
+              "Survey records": 1
+            },
+            {
+              "Category": "Prenatal, Family Support, Community Agency",
+              "Survey records": 1
+            },
+            {
+              "Category": "Postpartum, Family Support, Community Agency",
+              "Survey records": 1
+            },
+            {
+              "Category": "Preconception",
+              "Survey records": 1
+            }
+          ]
+        },
+        "Workshop session topic": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "Launch Event",
+              "Survey records": 25
+            },
+            {
+              "Category": "Earth Day Celebration",
+              "Survey records": 16
+            },
+            {
+              "Category": "Black Maternal Health Freedom/Juneteeth Celebration",
+              "Survey records": 12
+            },
+            {
+              "Category": "Creative Grief Expressions",
+              "Survey records": 10
+            },
+            {
+              "Category": "Perinatal Mental Health",
+              "Survey records": 7
+            },
+            {
+              "Category": "Breath Work",
+              "Survey records": 6
+            },
+            {
+              "Category": "Trauma Informed Self-Care",
+              "Survey records": 6
+            },
+            {
+              "Category": "Peer Support Specialist: An Introduction (Hybrid)",
+              "Survey records": 5
+            },
+            {
+              "Category": "EQ & Stress Awareness",
+              "Survey records": 4
+            },
+            {
+              "Category": "Come to Your Senses",
+              "Survey records": 2
+            }
+          ]
+        }
+      }
+    },
+    "Year 2": {
+      "survey_records": 55,
+      "feedback_completion": [
+        {
+          "Year": "Year 2",
+          "Question": "Like",
+          "Answered": 53,
+          "Total": 55,
+          "Completion (%)": 96.4
+        },
+        {
+          "Year": "Year 2",
+          "Question": "Wish",
+          "Answered": 43,
+          "Total": 55,
+          "Completion (%)": 78.2
+        },
+        {
+          "Year": "Year 2",
+          "Question": "What_If",
+          "Answered": 35,
+          "Total": 55,
+          "Completion (%)": 63.6
+        },
+        {
+          "Year": "Year 2",
+          "Question": "Share",
+          "Answered": 43,
+          "Total": 55,
+          "Completion (%)": 78.2
+        }
+      ],
+      "characteristics": {
+        "Gender": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "Female",
+              "Survey records": 39
+            },
+            {
+              "Category": "Male",
+              "Survey records": 11
+            },
+            {
+              "Category": "Non-binary",
+              "Survey records": 3
+            },
+            {
+              "Category": "No Response",
+              "Survey records": 2
+            }
+          ]
+        },
+        "Age": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "26-35",
+              "Survey records": 17
+            },
+            {
+              "Category": "36-45",
+              "Survey records": 14
+            },
+            {
+              "Category": "56 and older",
+              "Survey records": 11
+            },
+            {
+              "Category": "46-55",
+              "Survey records": 7
+            },
+            {
+              "Category": "No Response",
+              "Survey records": 4
+            },
+            {
+              "Category": "18-25",
+              "Survey records": 2
+            }
+          ]
+        },
+        "Maternal stage or support role": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "No Response",
+              "Survey records": 23
+            },
+            {
+              "Category": "Postpartum",
+              "Survey records": 7
+            },
+            {
+              "Category": "Community Agency",
+              "Survey records": 3
+            },
+            {
+              "Category": "Family Support",
+              "Survey records": 3
+            },
+            {
+              "Category": "Black Maternal Health Advocate/Activist",
+              "Survey records": 2
+            },
+            {
+              "Category": "Postpartum, Community Agency",
+              "Survey records": 2
+            },
+            {
+              "Category": "Family Support, Healthcare Physician or Provider",
+              "Survey records": 2
+            },
+            {
+              "Category": "Postpartum, Birth Worker",
+              "Survey records": 2
+            },
+            {
+              "Category": "Postpartum, Community Agency, Birth Worker, Black Maternal Health Advocate/Activist",
+              "Survey records": 2
+            },
+            {
+              "Category": "Community Agency, Birth Worker, Black Maternal Health Advocate/Activist, Healthcare Physician or Provider",
+              "Survey records": 1
+            },
+            {
+              "Category": "Postpartum, Community Agency, Healthcare Physician or Provider",
+              "Survey records": 1
+            },
+            {
+              "Category": "Community Agency, Black Maternal Health Advocate/Activist",
+              "Survey records": 1
+            },
+            {
+              "Category": "Healthcare Physician or Provider",
+              "Survey records": 1
+            },
+            {
+              "Category": "Preconception, Community Agency, Birth Worker, Black Maternal Health Advocate/Activist",
+              "Survey records": 1
+            },
+            {
+              "Category": "Postpartum, Family Support, Birth Worker",
+              "Survey records": 1
+            },
+            {
+              "Category": "Birth Worker, No Response",
+              "Survey records": 1
+            },
+            {
+              "Category": "Prenatal",
+              "Survey records": 1
+            },
+            {
+              "Category": "Postpartum, Community Agency, Black Maternal Health Advocate/Activist",
+              "Survey records": 1
+            }
+          ]
+        },
+        "Workshop session topic": {
+          "status": "approved",
+          "records": [
+            {
+              "Category": "Black History Month Celebration",
+              "Survey records": 19
+            },
+            {
+              "Category": "Earth Day Celebration",
+              "Survey records": 8
+            },
+            {
+              "Category": "Breath Work",
+              "Survey records": 7
+            },
+            {
+              "Category": "Rappin' with Black Therapists and Physicians",
+              "Survey records": 6
+            },
+            {
+              "Category": "Black Maternal Health Freedom/Juneteenth Celebration",
+              "Survey records": 5
+            },
+            {
+              "Category": "Navigating Unsafe (Maternal) Care: Reclaiming Your Voice and Nervous System",
+              "Survey records": 5
+            },
+            {
+              "Category": "Thriving in Pregnancy: A Whole Health Guide for Moms and Moms to Be",
+              "Survey records": 5
+            }
+          ]
+        }
+      }
+    }
+  }
+}

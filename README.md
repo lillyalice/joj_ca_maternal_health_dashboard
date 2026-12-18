@@ -288,3 +288,36 @@ Clinical charts alone cannot explain the maternal health crisis. By combining 10
 * **Edward Sie** ([Howard University](https://www.linkedin.com/in/edward-kofi-sie/))
 * **Peace Amichoh** ([Prairie View A&M University](https://www.linkedin.com/in/peace-fri-amichoh/))
 * **Christyana Walker** ([Spelman College](https://www.linkedin.com/in/christyanawalker/))
+
+## Community Insights — Aggregate Data Architecture
+
+The Community Insights dashboard uses precomputed aggregate
+statistics rather than individual survey responses.
+
+### Data privacy
+
+- Original survey CSV files remain in the ignored private_data directory.
+- Individual feedback text and survey records are not published.
+- Public deployment uses reviewed aggregate statistics stored in
+  data/community_insights/aggregates.json.
+- Category labels and small-group statistics require disclosure review
+  before publication.
+
+### Generate local aggregate statistics
+
+From the repository root, run:
+
+    python scripts/build_community_insights.py
+
+This generates private_data/aggregates_review.json for local review.
+
+### Local research preview
+
+    COMMUNITY_INSIGHTS_PREVIEW=1 streamlit run app.py --server.address 127.0.0.1
+
+### Production deployment
+
+    streamlit run app.py
+
+Production mode reads approved aggregate statistics only.
+Confidential survey files are not required at runtime.
